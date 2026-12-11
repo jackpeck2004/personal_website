@@ -7,6 +7,9 @@ const nextConfig = {
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   reactStrictMode: true,
   output: 'standalone',
+  outputFileTracingIncludes: {
+    '/advent-calendar/photo/\\[day\\]': ['./src/app/advent-calendar/_photos/*.webp']
+  },
   typescript: {
     ignoreBuildErrors: true
   },
