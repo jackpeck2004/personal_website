@@ -19,7 +19,7 @@ export default function AdventCalendarPage() {
           <span className={styles.stars} aria-hidden="true">✦ ✧ ✦</span>
           <p className={styles.eyebrow}>December 2026</p>
           <h1 id="advent-title">A little advent calendar</h1>
-          <p>Behind each door, a little animal is waiting to say hello.</p>
+          <p>Behind each door, a little photo surprise.</p>
         </header>
         <AdventCalendar availableDays={availableDays()} />
         <p className={styles.note}>A new door opens each day. Missed a day? It’ll still be here.</p>

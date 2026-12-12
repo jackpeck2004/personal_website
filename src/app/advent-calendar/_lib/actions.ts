@@ -1,7 +1,7 @@
 "use server";
 
-import { animalForDoor } from "./doors";
+import { photoForDoor } from "./doors";
 
 export async function openDoor(day: number) {
-  return animalForDoor(day);
+  return photoForDoor(day);
 }

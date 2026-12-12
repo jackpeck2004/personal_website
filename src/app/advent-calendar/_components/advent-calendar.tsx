@@ -7,23 +7,23 @@ import styles from "./advent-calendar.module.css";
 
 const days = Array.from({ length: 24 }, (_, index) => index + 1);
 
-type Animal = NonNullable<Awaited<ReturnType<typeof openDoor>>>;
-type Surprise = { day: number; animal: Animal };
+type DoorPhoto = NonNullable<Awaited<ReturnType<typeof openDoor>>>;
+type Surprise = { day: number; photo: DoorPhoto };
 
 function Door({ day, locked, onReveal }: {
   day: number;
   locked: boolean;
   onReveal: (_surprise: Surprise) => void;
 }) {
-  const [animal, setAnimal] = useState<Animal | null>(null);
+  const [photo, setPhoto] = useState<DoorPhoto | null>(null);
   const [message, setMessage] = useState("");
   const [pending, startTransition] = useTransition();
 
   function revealAnimal() {
     if (locked || pending) return;
 
-    if (animal) {
-      onReveal({ day, animal });
+    if (photo) {
+      onReveal({ day, photo });
       return;
     }
 
@@ -36,8 +36,8 @@ function Door({ day, locked, onReveal }: {
           return;
         }
 
-        setAnimal(revealed);
-        onReveal({ day, animal: revealed });
+        setPhoto(revealed);
+        onReveal({ day, photo: revealed });
       } catch {
         setMessage("Couldn’t open the door. Try again.");
       }
@@ -48,18 +48,18 @@ function Door({ day, locked, onReveal }: {
     <li>
       <button
         type="button"
-        className={`${styles.door} ${animal ? styles.revealed : ""}`}
+        className={`${styles.door} ${photo ? styles.revealed : ""}`}
         disabled={locked}
         aria-disabled={pending}
         aria-haspopup={locked ? undefined : "dialog"}
-        aria-label={animal ? `Day ${day}: see the ${animal.name} photo` : `Day ${day}, ${locked ? "locked" : "open door"}`}
+        aria-label={photo ? `Day ${day}: ${photo.name}, see photo` : `Day ${day}, ${locked ? "locked" : "open door"}`}
         onClick={revealAnimal}
       >
         <span className={styles.day}>{day}</span>
-        {animal ? (
-          <span className={styles.animal}>
-            <span className={styles.emoji} aria-hidden="true">{animal.emoji}</span>
-            <span>{animal.name}</span>
+        {photo ? (
+          <span className={styles.preview}>
+            <span className={styles.emoji} aria-hidden="true">{photo.emoji}</span>
+            <span>{photo.name}</span>
           </span>
         ) : (
           <span className={styles.mark} aria-hidden="true">{pending ? "…" : locked ? "·" : "✦"}</span>
@@ -73,6 +73,8 @@ function Door({ day, locked, onReveal }: {
 export function AdventCalendar({ availableDays }: { availableDays: number }) {
   const [surprise, setSurprise] = useState<Surprise | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const photoRatio = surprise?.photo.ratio ?? 4 / 3;
+  const credit = surprise?.photo.credit;
 
   useEffect(() => {
     if (surprise && dialog.current && !dialog.current.open) {
@@ -88,21 +90,27 @@ export function AdventCalendar({ availableDays }: { availableDays: number }) {
       <dialog
         ref={dialog}
         className={styles.reveal}
-        aria-labelledby="animal-title"
+        style={{
+          aspectRatio: photoRatio,
+          width: `min(680px, calc(100vw - 28px), calc(${92 * photoRatio}svh - 14px))`
+        }}
+        aria-labelledby="photo-title"
         onClose={() => setSurprise(null)}
       >
         {surprise && (
           <>
-            <Image
-              className={styles.photo}
-              src={`/advent-calendar/photo/${surprise.day}`}
-              alt={surprise.animal.name}
-              fill
-              unoptimized
-            />
+            <div className={styles.photoFrame}>
+              <Image
+                className={styles.photo}
+                src={`/advent-calendar/photo/${surprise.day}`}
+                alt={surprise.photo.name}
+                fill
+                unoptimized
+              />
+            </div>
             <div className={styles.caption}>
               <p>December {surprise.day}</p>
-              <h2 id="animal-title">{surprise.animal.name}</h2>
+              <h2 id="photo-title">{surprise.photo.name}</h2>
             </div>
             <button
               className={styles.back}
@@ -112,10 +120,15 @@ export function AdventCalendar({ availableDays }: { availableDays: number }) {
             >
               ♥
             </button>
-            {surprise.animal.photoId && (
-              <a className={styles.credit} href={`https://www.inaturalist.org/photos/${surprise.animal.photoId}`}>
-                Photo source
-              </a>
+            {credit && (
+              <p className={styles.credit}>
+                <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(credit.file)}`}>{credit.author}</a>
+                {" · "}
+                <a href={`https://creativecommons.org/licenses/${credit.license}/`}>
+                  CC {credit.license.toUpperCase().replace("/", " ")}
+                </a>
+                {" · resized"}
+              </p>
             )}
           </>
         )}

@@ -120,7 +120,7 @@
   font-size: .7rem;
 }
 
-.animal {
+.preview {
   display: grid;
   gap: 3px;
   align-items: center;
@@ -149,9 +149,7 @@
 .reveal {
   position: fixed;
   inset: 0;
-  width: min(680px, calc(100vw - 28px), calc(120svh - 32px));
   max-width: none;
-  aspect-ratio: 4 / 3;
   margin: auto;
   padding: 0;
   overflow: hidden;
@@ -165,8 +163,13 @@
   background: #f2dcd4ed;
 }
 
+.photoFrame {
+  position: absolute;
+  inset: 0;
+}
+
 .photo {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .caption {
@@ -212,6 +215,8 @@
   position: absolute;
   bottom: 12px;
   left: 12px;
+  max-width: calc(100% - 80px);
+  margin: 0;
   padding: 4px 7px;
   border-radius: 5px;
   background: #181410cc;
@@ -219,9 +224,14 @@
   font-size: .72rem;
 }
 
-.back:focus-visible, .credit:focus-visible {
+.back:focus-visible, .credit a:focus-visible {
   outline: 2px solid #fff7e8;
   outline-offset: 2px;
+}
+
+.credit a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 @media (max-width: 540px) {

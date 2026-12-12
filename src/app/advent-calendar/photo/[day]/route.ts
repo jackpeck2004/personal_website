@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { animalForDoor } from "../../_lib/doors";
+import { photoForDoor } from "../../_lib/doors";
 
 const headers = {
   "Cache-Control": "private, no-store",
@@ -11,7 +11,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ day
   const { day } = await params;
   const door = Number(day);
 
-  if (!animalForDoor(door)) {
+  if (!photoForDoor(door)) {
     return new Response(null, { status: 404, headers });
   }
 
