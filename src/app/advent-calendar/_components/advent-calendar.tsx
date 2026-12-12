@@ -90,24 +90,20 @@ export function AdventCalendar({ availableDays }: { availableDays: number }) {
       <dialog
         ref={dialog}
         className={styles.reveal}
-        style={{
-          aspectRatio: photoRatio,
-          width: `min(680px, calc(100vw - 28px), calc(${92 * photoRatio}svh - 14px))`
-        }}
+        style={{ width: `min(680px, calc(100vw - 28px), calc(${92 * photoRatio}svh - 14px))` }}
         aria-labelledby="photo-title"
         onClose={() => setSurprise(null)}
       >
         {surprise && (
           <>
-            <div className={styles.photoFrame}>
-              <Image
-                className={styles.photo}
-                src={`/advent-calendar/photo/${surprise.day}`}
-                alt={surprise.photo.name}
-                fill
-                unoptimized
-              />
-            </div>
+            <Image
+              className={styles.photo}
+              src={`/advent-calendar/photo/${surprise.day}`}
+              alt={surprise.photo.name}
+              width={Math.round(photoRatio * 1200)}
+              height={1200}
+              unoptimized
+            />
             <div className={styles.caption}>
               <p>December {surprise.day}</p>
               <h2 id="photo-title">{surprise.photo.name}</h2>

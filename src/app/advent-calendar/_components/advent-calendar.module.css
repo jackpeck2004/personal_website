@@ -150,6 +150,7 @@
   position: fixed;
   inset: 0;
   max-width: none;
+  height: auto;
   margin: auto;
   padding: 0;
   overflow: hidden;
@@ -163,13 +164,10 @@
   background: #f2dcd4ed;
 }
 
-.photoFrame {
-  position: absolute;
-  inset: 0;
-}
-
 .photo {
-  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .caption {
